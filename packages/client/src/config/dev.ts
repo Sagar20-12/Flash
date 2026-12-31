@@ -7,16 +7,17 @@ export interface DevInfo {
   name: string;
   tagline: string;
   blurb: string;
-  /** The portfolio URL we want to drive clicks/backlinks to. */
+  /** Your portfolio URL. Leave empty to hide the button. */
   portfolioUrl: string;
+  /** Social links, e.g. { label: 'GitHub', url: 'https://github.com/you' }. */
   socials: { label: string; url: string }[];
 }
 
 export const DEV_INFO: DevInfo = {
-  name: 'Abhiman Panwar',
+  name: 'Sagar',
   tagline: 'Independent developer — I build fast, privacy-first web tools.',
   blurb:
-    "Hi, I'm Abhiman. Beam is a side project: a clean take on sending files directly between devices, without handing them to anyone's cloud. Everything is encrypted in your browser and streamed peer-to-peer.",
-  portfolioUrl: 'https://www.kroszborg.co/',
-  socials: [{ label: 'X', url: 'https://x.com/kroszborgg' }],
+    "Hi, I'm Sagar. Flash is a side project: a clean take on sending files directly between devices, without handing them to anyone's cloud. Everything is encrypted in your browser and streamed peer-to-peer.",
+  portfolioUrl: '',
+  socials: [],
 };

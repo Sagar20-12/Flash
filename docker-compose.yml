@@ -1,20 +1,20 @@
-# Self-host Beam with HTTPS in one command:
+# Self-host Flash with HTTPS in one command:
 #
-#   BEAM_DOMAIN=beam.example.com docker compose up -d
+#   FLASH_DOMAIN=flash.example.com docker compose up -d
 #
 # Point the domain's DNS at this machine first; Caddy fetches the certificate.
 # No Redis needed for a single instance. For several instances behind a load
 # balancer, add a redis service and set REDIS_URL + SESSION_SECRET on each.
 services:
-  beam:
+  flash:
     build: .
     restart: unless-stopped
     environment:
-      CORS_ORIGINS: https://${BEAM_DOMAIN:?set BEAM_DOMAIN}
+      CORS_ORIGINS: https://${FLASH_DOMAIN:?set FLASH_DOMAIN}
       # Optional TURN for peers behind strict NATs (the built-in relay covers
       # them too, at the cost of this server's bandwidth):
       # TURN_URL: turn:turn.example.com:3478
-      # TURN_USERNAME: beam
+      # TURN_USERNAME: flash
       # TURN_CREDENTIAL: change-me
       # RELAY_ENABLED: "false"
       # MAX_RECEIVERS: "8"
@@ -26,7 +26,7 @@ services:
       # Caddy runs on another container: trust the Docker network for client IPs.
       TRUST_PROXY: "true"
     volumes:
-      - beam-data:/data
+      - flash-data:/data
 
   caddy:
     image: caddy:2-alpine
@@ -36,11 +36,11 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      BEAM_DOMAIN: ${BEAM_DOMAIN}
-    command: caddy reverse-proxy --from ${BEAM_DOMAIN} --to beam:8787
+      FLASH_DOMAIN: ${FLASH_DOMAIN}
+    command: caddy reverse-proxy --from ${FLASH_DOMAIN} --to flash:8787
     volumes:
       - caddy-data:/data
 
 volumes:
   caddy-data:
-  beam-data:
+  flash-data:

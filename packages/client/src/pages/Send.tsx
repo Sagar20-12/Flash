@@ -24,7 +24,7 @@ export function SendPage() {
 
   const addFiles = (incoming: File[]) => setFiles((prev) => [...prev, ...incoming]);
 
-  // Arrived via "Share → Beam" from another app (installed PWA).
+  // Arrived via "Share → Flash" from another app (installed PWA).
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('shared') !== '1') return;
     void takeSharedFiles().then((shared) => {

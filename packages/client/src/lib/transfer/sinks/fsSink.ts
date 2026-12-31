@@ -44,7 +44,7 @@ export function pickFsSink(files: SinkFile[]): Promise<FileSink> {
       (handle) => new FsSink(files, async () => handle),
     );
   }
-  return w.showDirectoryPicker!({ mode: 'readwrite', id: 'beam' }).then(
+  return w.showDirectoryPicker!({ mode: 'readwrite', id: 'flash' }).then(
     (dir) => new FsSink(files, (f) => createInDir(dir, f.path)),
   );
 }

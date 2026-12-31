@@ -13,7 +13,7 @@
  * The wrapper is transport-only — it has no notion of chunks, encryption, or
  * files.
  */
-import { SEND_BUFFER_LOW } from '@beam/shared';
+import { SEND_BUFFER_LOW } from '@flash/shared';
 import type { Transport, ChannelData } from './transport.js';
 
 export class DataChannelTransport implements Transport {

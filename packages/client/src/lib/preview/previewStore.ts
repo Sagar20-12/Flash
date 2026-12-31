@@ -4,7 +4,7 @@
  * As chunks are decrypted, previewable files (video, audio, images, text,
  * PDF) are also kept here as Blob parts — the browser may page large Blobs to
  * disk — within a fixed budget. Video and audio can play before the file has
- * finished: the <video> element requests /__beam_preview/<store>/<file>, the
+ * finished: the <video> element requests /__flash_preview/<store>/<file>, the
  * service worker forwards each Range request to this page, and it's answered
  * from the bytes received so far (waiting a little for ones not here yet).
  * Images and text are shown once their file is complete.
@@ -105,7 +105,7 @@ const registry = new Map<string, PreviewStore>();
 let responderInstalled = false;
 
 /**
- * Answer the service worker's range requests for /__beam_preview/<id>/<file>.
+ * Answer the service worker's range requests for /__flash_preview/<id>/<file>.
  * Installed once per page.
  */
 export function installPreviewResponder(): void {
@@ -114,8 +114,8 @@ export function installPreviewResponder(): void {
   navigator.serviceWorker.addEventListener('message', (event) => {
     const msg = event.data as { type?: string; path?: string; start?: number; end?: number | null; whole?: boolean };
     const port = event.ports[0];
-    if (msg?.type !== 'beam-preview' || !port || typeof msg.path !== 'string') return;
-    const [, , id, file] = msg.path.split('/'); // "", "__beam_preview", id, file
+    if (msg?.type !== 'flash-preview' || !port || typeof msg.path !== 'string') return;
+    const [, , id, file] = msg.path.split('/'); // "", "__flash_preview", id, file
     const store = registry.get(id ?? '');
     if (!store) return port.postMessage({ status: 'missing' });
     const fileIndex = Number(file);
@@ -186,7 +186,7 @@ export class PreviewStore {
 
   /** Streaming URL for <video>/<audio> (needs the service worker). */
   streamUrl(fileIndex: number): string {
-    return `/__beam_preview/${this.id}/${fileIndex}`;
+    return `/__flash_preview/${this.id}/${fileIndex}`;
   }
 
   /** Blob URL of a complete file (images; media without a service worker). */

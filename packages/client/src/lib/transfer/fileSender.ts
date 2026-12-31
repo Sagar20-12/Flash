@@ -17,7 +17,7 @@
  *     only after a chunk is on its disk.
  *
  * There is no hashing pre-pass: AES-GCM authenticates every chunk and its
- * position (see @beam/shared transfer.ts), so the link is ready immediately.
+ * position (see @flash/shared transfer.ts), so the link is ready immediately.
  */
 import {
   FRAME_KIND_CHUNK,
@@ -30,7 +30,7 @@ import {
   type ChunkRange,
   type ControlMessage,
   type Manifest,
-} from '@beam/shared';
+} from '@flash/shared';
 import { encryptChunk } from '../crypto/index.js';
 import type { Transport } from '../webrtc/transport.js';
 import { nanoid } from './ids.js';
@@ -140,7 +140,7 @@ export class Upload {
     switch (msg.type) {
       case 'hello':
         if (msg.v !== PROTOCOL_VERSION) {
-          this.fail(new Error('The receiver is using a different version of Beam. Ask them to reload the page.'));
+          this.fail(new Error('The receiver is using a different version of Flash. Ask them to reload the page.'));
           return;
         }
         void this.sender

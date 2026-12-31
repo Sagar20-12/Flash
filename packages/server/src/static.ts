@@ -1,6 +1,6 @@
 /**
  * Optional: serve the built web app from this process (STATIC_DIR), so a
- * self-hosted Beam is a single container. Off when STATIC_DIR is unset —
+ * self-hosted Flash is a single container. Off when STATIC_DIR is unset —
  * e.g. when nginx or a CDN serves the client.
  *
  * Every app response gets a strict Content-Security-Policy: the page may only
@@ -74,7 +74,7 @@ export async function serveApp(app: FastifyInstance, dir: string): Promise<void>
     const read = req.method === 'GET' || req.method === 'HEAD';
     const path = req.url.split('?')[0]!;
     const looksLikeFile = /\.[a-z0-9]+$/i.test(path);
-    if (!read || looksLikeFile || path.startsWith('/ws') || path.startsWith('/store') || path.startsWith('/__beam') ) {
+    if (!read || looksLikeFile || path.startsWith('/ws') || path.startsWith('/store') || path.startsWith('/__flash') ) {
       return reply.code(404).send({ error: 'not found' });
     }
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) reply.header(k, v);

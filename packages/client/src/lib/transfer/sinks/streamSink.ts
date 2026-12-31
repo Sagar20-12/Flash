@@ -40,7 +40,7 @@ export async function streamDownloadAvailable(): Promise<boolean> {
 export function archiveName(files: SinkFile[]): string {
   const roots = new Set(files.map((f) => (f.path.includes('/') ? f.path.split('/')[0] : '')));
   const [root] = roots;
-  return roots.size === 1 && root ? `${root}.zip` : `beam-${files.length}-files.zip`;
+  return roots.size === 1 && root ? `${root}.zip` : `flash-${files.length}-files.zip`;
 }
 
 export function createStreamSink(files: SinkFile[]): FileSink {
@@ -89,18 +89,18 @@ class Download {
       };
     });
     worker.postMessage(
-      { type: 'beam-download', id, name: this.name, size: this.size, mime: this.mime },
+      { type: 'flash-download', id, name: this.name, size: this.size, mime: this.mime },
       [this.remote],
     );
     await withTimeout(registered, 5_000);
 
     const iframe = document.createElement('iframe');
     iframe.hidden = true;
-    iframe.src = `/__beam_dl/${id}/${encodeURIComponent(this.name)}`;
+    iframe.src = `/__flash_dl/${id}/${encodeURIComponent(this.name)}`;
     document.body.appendChild(iframe);
     this.iframe = iframe;
     this.keepalive = setInterval(() => {
-      void fetch('/__beam_dl/ping').catch(() => {});
+      void fetch('/__flash_dl/ping').catch(() => {});
     }, KEEPALIVE_MS);
   }
 

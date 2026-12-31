@@ -6,7 +6,7 @@
  * the stored copy mid-file. Chunks go up in order with a few in flight, and
  * receivers can already download the ones that are there.
  */
-import { GCM_TAG_BITS } from '@beam/shared';
+import { GCM_TAG_BITS } from '@flash/shared';
 import type { FileSender } from '../transfer/fileSender.js';
 import { StoreApi, withRetry } from './storeApi.js';
 

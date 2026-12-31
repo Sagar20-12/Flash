@@ -2,14 +2,14 @@ import { describe, it, expect, afterAll } from 'vitest';
 import { Redis } from 'ioredis';
 import type { AddressInfo } from 'node:net';
 import { buildApp, type BuiltApp } from '../app.js';
-import { PEER_ID_LENGTH, type ServerToClientMessage } from '@beam/shared';
+import { PEER_ID_LENGTH, type ServerToClientMessage } from '@flash/shared';
 
 /**
  * Two server instances sharing a real Redis: a sender on one and a receiver on
  * the other must still find each other, exchange signals and relay frames.
- * Needs a live Redis — run with BEAM_TEST_REDIS=redis://localhost:6379.
+ * Needs a live Redis — run with FLASH_TEST_REDIS=redis://localhost:6379.
  */
-const url = process.env.BEAM_TEST_REDIS;
+const url = process.env.FLASH_TEST_REDIS;
 const apps: BuiltApp[] = [];
 afterAll(async () => {
   for (const a of apps) {

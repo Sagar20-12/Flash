@@ -4,7 +4,7 @@
  * opening the link begins the handshake immediately.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Manifest } from '@beam/shared';
+import type { Manifest } from '@flash/shared';
 import { ReceiverSession, type ReceiveTarget } from '@/lib/session/receiverSession';
 import { prepareSinks } from '@/lib/transfer';
 import type {

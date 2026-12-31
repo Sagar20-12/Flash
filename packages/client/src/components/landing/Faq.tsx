@@ -6,11 +6,11 @@ import { cn } from '@/lib/utils';
 const FAQS = [
   {
     q: 'Are my files really never uploaded?',
-    a: 'By default, yes. Files are encrypted in your browser and streamed directly to the receiver over a peer-to-peer WebRTC connection — the receiver downloads while you send. If two networks block direct connections, the encrypted stream passes through Beam’s server, which can’t read it and doesn’t keep it. The only exception is one you choose: “Keep an encrypted copy”, below.',
+    a: 'By default, yes. Files are encrypted in your browser and streamed directly to the receiver over a peer-to-peer WebRTC connection — the receiver downloads while you send. If two networks block direct connections, the encrypted stream passes through Flash’s server, which can’t read it and doesn’t keep it. The only exception is one you choose: “Keep an encrypted copy”, below.',
   },
   {
-    q: 'What stops Beam from reading my files?',
-    a: 'The AES-256 key is generated on your device and travels only in the share link’s URL fragment (after the #). Browsers never send the fragment to any server, so Beam literally never sees the key or the plaintext.',
+    q: 'What stops Flash from reading my files?',
+    a: 'The AES-256 key is generated on your device and travels only in the share link’s URL fragment (after the #). Browsers never send the fragment to any server, so Flash literally never sees the key or the plaintext.',
   },
   {
     q: 'What happens if the connection drops mid-transfer?',
@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: 'Can people download after I close the tab?',
-    a: 'Only if you choose “Keep an encrypted copy”. Beam then uploads the same encrypted chunks to its server and keeps them for 24 hours (or until you delete them), so the link keeps working without you. Receivers can even start before your upload finishes. The server still never has the key.',
+    a: 'Only if you choose “Keep an encrypted copy”. Flash then uploads the same encrypted chunks to its server and keeps them for 24 hours (or until you delete them), so the link keeps working without you. Receivers can even start before your upload finishes. The server still never has the key.',
   },
   {
     q: 'What’s a short code?',
@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: 'Does it work on phones?',
-    a: 'Yes. Scan the QR code on the share screen, or type the short code at /receive. Installed as an app on Android, Beam also appears in the share menu.',
+    a: 'Yes. Scan the QR code on the share screen, or type the short code at /receive. Installed as an app on Android, Flash also appears in the share menu.',
   },
 ];
 
@@ -69,7 +69,7 @@ export function Faq() {
               >
                 <span
                   className={cn(
-                    'font-display text-lg transition-colors sm:text-xl',
+                    'font-display text-xl transition-colors sm:text-2xl',
                     isOpen ? 'text-[var(--color-ink)]' : 'text-[var(--color-ink-soft)]',
                   )}
                 >
@@ -90,7 +90,7 @@ export function Faq() {
                     exit={{ height: 0, opacity: 0 }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-[var(--color-ink-soft)]">
+                    <p className="max-w-3xl pb-6 text-lg leading-relaxed text-[var(--color-ink-soft)]">
                       {item.a}
                     </p>
                   </motion.div>

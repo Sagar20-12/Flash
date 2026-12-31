@@ -1,5 +1,5 @@
 /**
- * Disk-backed store for opt-in store-and-forward copies (see @beam/shared
+ * Disk-backed store for opt-in store-and-forward copies (see @flash/shared
  * store.ts for the HTTP contract).
  *
  * Layout: <dir>/<id>/meta.json, <dir>/<id>/manifest, <dir>/<id>/c/<index>.
@@ -15,7 +15,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { mkdir, readFile, readdir, rename, rm, writeFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { CHUNK_SIZE, GCM_TAG_BITS, type StoreInfo } from '@beam/shared';
+import { CHUNK_SIZE, GCM_TAG_BITS, type StoreInfo } from '@flash/shared';
 
 export interface StoreOptions {
   dir: string;

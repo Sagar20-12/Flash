@@ -6,7 +6,7 @@
  * deployment uses TURN) are relay-only and never expose file data. The
  * response also says whether the server offers the WebSocket relay fallback.
  */
-import type { IceConfigResponse, StoreLimits } from '@beam/shared';
+import type { IceConfigResponse, StoreLimits } from '@flash/shared';
 
 export interface IceConfig {
   iceServers: RTCIceServer[];

@@ -22,7 +22,7 @@ export function PageShell({ children, narrow = false }: { children: ReactNode; n
               <a
                 key={item.href}
                 href={item.href}
-                className={`link-ul text-sm text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-ink)] ${
+                className={`link-ul text-base text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-ink)] ${
                   item.href === '/receive' ? 'inline-block' : 'hidden sm:inline-block'
                 }`}
               >
@@ -31,7 +31,7 @@ export function PageShell({ children, narrow = false }: { children: ReactNode; n
             ))}
             <Link
               to="/send"
-              className="rounded-[10px] border border-white/12 bg-white/[0.03] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-white/[0.07]"
+              className="rounded-[10px] border border-white/12 bg-white/[0.03] whitespace-nowrap px-4 py-2 text-base font-medium text-[var(--color-ink)] transition-colors hover:bg-white/[0.07]"
             >
               Send a file
             </Link>
@@ -47,13 +47,13 @@ export function PageShell({ children, narrow = false }: { children: ReactNode; n
         <div className="mx-auto w-full max-w-6xl px-6 py-10">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <Brand />
-            <p className="max-w-xs text-sm leading-relaxed text-[var(--color-ink-faint)]">
+            <p className="max-w-xs text-base leading-relaxed text-[var(--color-ink-faint)]">
               Encrypted, peer-to-peer file transfer. No accounts.
             </p>
           </div>
           <hr className="rule my-7" />
-          <div className="flex flex-col gap-4 text-sm text-[var(--color-ink-faint)] sm:flex-row sm:items-center sm:justify-between">
-            <span>© {new Date().getFullYear()} Beam</span>
+          <div className="flex flex-col gap-4 text-base text-[var(--color-ink-faint)] sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} Flash</span>
             <nav className="flex items-center gap-6">
               <Link to="/privacy" className="link-ul hover:text-[var(--color-ink)]">
                 Privacy
@@ -61,14 +61,18 @@ export function PageShell({ children, narrow = false }: { children: ReactNode; n
               <Link to="/terms" className="link-ul hover:text-[var(--color-ink)]">
                 Terms
               </Link>
-              <a
-                href={DEV_INFO.portfolioUrl}
-                target="_blank"
-                rel="noopener"
-                className="link-ul font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
-              >
-                Built by {DEV_INFO.name}
-              </a>
+              {DEV_INFO.portfolioUrl ? (
+                <a
+                  href={DEV_INFO.portfolioUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="link-ul font-medium text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
+                >
+                  Built by {DEV_INFO.name}
+                </a>
+              ) : (
+                <span className="font-medium text-[var(--color-ink-soft)]">Built by {DEV_INFO.name}</span>
+              )}
             </nav>
           </div>
         </div>

@@ -13,7 +13,7 @@
  * arrives — `accept()` must be called from that click, because saving straight
  * to disk opens a native picker that requires user activation.
  */
-import type { Manifest, SignalPayload } from '@beam/shared';
+import type { Manifest, SignalPayload } from '@flash/shared';
 import {
   Cpace,
   PakeError,
@@ -129,7 +129,7 @@ export class ReceiverSession {
     } else {
       const parsed = parseCode(target.code);
       if (!parsed) {
-        return this.fail("That isn't a Beam code. It's a number and two words, like 42-tiger-ocean.");
+        return this.fail("That isn't a Flash code. It's a number and two words, like 42-tiger-ocean.");
       }
       password = parsed.password;
       nameplate = parsed.nameplate;

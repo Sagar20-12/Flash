@@ -58,7 +58,7 @@ export function useSenderSession(): UseSender {
       setPhase('error');
     });
     void session.start(files).catch((e: Error) => {
-      setError(e.message || "Couldn't reach the Beam server.");
+      setError(e.message || "Couldn't reach the Flash server.");
       setPhase('error');
     });
   }, []);

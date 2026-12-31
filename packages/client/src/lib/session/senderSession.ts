@@ -21,7 +21,7 @@
  * healthy are never torn down because of a signaling blip — the WebRTC link
  * doesn't need the server once it's up.
  */
-import type { SignalPayload, StoreLimits } from '@beam/shared';
+import type { SignalPayload, StoreLimits } from '@flash/shared';
 import {
   generateSessionKey,
   generateBaseNonce,
@@ -208,7 +208,7 @@ export class SenderSession {
   keepCopy(): void {
     if (!this.sender || !this.signaling || this.uploader) return;
     const token = this.signaling.token;
-    if (!token) throw new Error('Not connected to the Beam server yet.');
+    if (!token) throw new Error('Not connected to the Flash server yet.');
     const api = this.deps.store ?? new StoreApi(this.signalingUrl);
     this.uploader = new StoreUploader(api, this.sender, { roomId: this.roomId, peerId: this.peerId, token }, (s) =>
       this.emitter.emit('copy', s),

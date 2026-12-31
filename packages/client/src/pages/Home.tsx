@@ -24,6 +24,7 @@ import {
 import { PageShell } from '@/components/PageShell';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import SoftAurora from '@/components/SoftAurora';
 import { Reveal } from '@/components/Reveal';
 import { AboutDev } from '@/components/landing/AboutDev';
 import { Faq } from '@/components/landing/Faq';
@@ -46,8 +47,8 @@ const FEATURES: { k: string; v: string; icon: LucideIcon }[] = [
   { k: 'Instant link', v: 'No upload, no hashing pass. The link is ready the moment you pick files, and the download starts right away.', icon: HardDriveDownload },
   { k: 'Folders & picking', v: 'Drop a whole folder. The receiver sees the list and takes only what they need — as a folder or one zip.', icon: FolderTree },
   { k: 'Many receivers', v: 'Share one link with several people. Each gets their own encrypted stream and progress.', icon: Users },
-  { k: 'Works on strict networks', v: 'If a direct connection can’t open, Beam falls back to an end-to-end encrypted relay automatically.', icon: Radio },
-  { k: 'Phone friendly', v: 'Scan the QR code to receive. Install Beam and send straight from the share sheet.', icon: Smartphone },
+  { k: 'Works on strict networks', v: 'If a direct connection can’t open, Flash falls back to an end-to-end encrypted relay automatically.', icon: Radio },
+  { k: 'Phone friendly', v: 'Scan the QR code to receive. Install Flash and send straight from the share sheet.', icon: Smartphone },
   { k: 'Short codes', v: 'Read out 42-tiger-ocean instead of a link. Checked by a PAKE between the browsers, so the server never learns it.', icon: KeySquare },
   { k: 'Send now, they download later', v: 'Optionally keep an encrypted copy for 24 hours, so the link works after you close the tab.', icon: CloudUpload },
   { k: 'Preview while receiving', v: 'Watch a video or look at photos before the transfer has finished.', icon: MonitorPlay },
@@ -60,25 +61,41 @@ export function HomePage() {
     <PageShell>
       {/* ── Hero — quiet, centered editorial ─────────────────── */}
       <section className="relative flex min-h-[88vh] items-center justify-center text-center">
-        {/* Full-viewport-width atmospheric backdrop */}
+        {/* Full-viewport-width aurora, from under the header and fading into the page */}
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[130%] w-screen -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+          className="pointer-events-none absolute -top-14 bottom-0 left-1/2 w-screen -translate-x-1/2 [mask-image:linear-gradient(#000_75%,transparent)] sm:-top-20"
         >
-          <div
-            className="animate-float-slow absolute left-1/2 top-[46%] h-[58rem] w-[58rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
-            style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.055), transparent 60%)' }}
+          <SoftAurora
+            speed={0.6}
+            scale={1.5}
+            brightness={1}
+            color1="#f7f7f7"
+            color2="#e100ff"
+            bandHeight={0.5}
+            bandSpread={1}
+            enableMouseInteraction
+            mouseInfluence={0.25}
+            spectrum={1}
+            colorSpeed={1}
+            noiseFrequency={2.5}
+            noiseAmplitude={1}
+            tilt={0}
+            octaveDecay={0.1}
+            layerOffset={0}
+            clickPulse
+            intro
+            lightMode={false}
           />
-          <div className="dotgrid absolute inset-0 opacity-[0.08] [mask-image:radial-gradient(ellipse_55%_55%_at_50%_46%,#000,transparent_82%)]" />
         </div>
 
         {/* Copy — centered editorial */}
-        <div className="relative z-10 mx-auto max-w-3xl">
+        <div className="relative z-10 mx-auto max-w-5xl [text-shadow:0_0_6px_rgb(7_7_8/0.55),0_2px_28px_rgb(7_7_8/0.75)]">
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease }}
-            className="eyebrow text-[var(--color-ink-faint)]"
+            className="eyebrow text-[0.6875rem]! text-[var(--color-ink)] sm:text-base!"
           >
             End-to-end encrypted · peer-to-peer
           </motion.p>
@@ -87,7 +104,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: 0.12 }}
-            className="mt-7 text-[3rem] leading-[1.0] tracking-[-0.025em] sm:text-[5.25rem] lg:text-[6.75rem] lg:leading-[0.95]"
+            className="mt-7 text-[3.75rem] leading-[1.0] tracking-[-0.025em] sm:text-[6.5rem] lg:text-[8.5rem] lg:leading-[0.95]"
           >
             Send files, <span className="serif-italic">privately.</span>
           </motion.h1>
@@ -96,7 +113,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.26 }}
-            className="mx-auto mt-8 max-w-lg text-base font-normal leading-relaxed text-[var(--color-ink-soft)] sm:text-lg"
+            className="mx-auto mt-8 max-w-2xl text-xl font-normal leading-relaxed text-[var(--color-ink)] sm:text-2xl"
           >
             Encrypted in your browser. Streamed straight to the other device — any
             size, no cloud, no accounts.
@@ -108,7 +125,7 @@ export function HomePage() {
             transition={{ duration: 0.8, ease, delay: 0.34 }}
             className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="h-14 px-8 text-lg [text-shadow:none]">
               <Link to="/send">
                 Send a file
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" />
@@ -116,7 +133,7 @@ export function HomePage() {
             </Button>
             <Link
               to="/receive"
-              className="link-ul text-sm text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-ink)]"
+              className="link-ul text-lg text-[var(--color-ink)]"
             >
               Have a code? Receive
             </Link>
@@ -139,8 +156,8 @@ export function HomePage() {
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[var(--color-ink)] transition-colors duration-300 group-hover/card:border-white/20">
                       <step.icon className="h-[22px] w-[22px]" strokeWidth={1.5} />
                     </span>
-                    <h3 className="mt-5 font-display text-xl">{step.title}</h3>
-                    <p className="mt-3 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">
+                    <h3 className="mt-5 font-display text-2xl">{step.title}</h3>
+                    <p className="mt-3 text-lg leading-relaxed text-[var(--color-ink-soft)]">
                       {step.body}
                     </p>
                   </div>
@@ -154,15 +171,15 @@ export function HomePage() {
       {/* ── Features ──────────────────────────────────────────── */}
       <Section id="features">
         <SectionHead eyebrow="Features" title="Big files, no fuss." />
-        <div className="mx-auto mt-14 grid max-w-5xl gap-x-12 gap-y-10 text-left sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-6xl gap-x-12 gap-y-10 text-left sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((item, i) => (
             <Reveal key={item.k} delay={i * 0.05}>
               <div className="h-full border-t border-white/[0.08] pt-5">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-[var(--color-ink)]">
                   <item.icon className="h-5 w-5" strokeWidth={1.5} />
                 </span>
-                <h3 className="mt-4 text-lg">{item.k}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">{item.v}</p>
+                <h3 className="mt-4 text-2xl">{item.k}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-[var(--color-ink-soft)]">{item.v}</p>
               </div>
             </Reveal>
           ))}
@@ -172,7 +189,7 @@ export function HomePage() {
       {/* ── Security ──────────────────────────────────────────── */}
       <Section id="security">
         <SectionHead eyebrow="Security" title="We couldn't read your files if we tried." />
-        <div className="mx-auto mt-14 grid max-w-4xl gap-x-14 gap-y-10 text-left sm:grid-cols-2">
+        <div className="mx-auto mt-14 grid max-w-5xl gap-x-14 gap-y-10 text-left sm:grid-cols-2">
           {SECURITY.map((item, i) => (
             <Reveal key={item.k} delay={i * 0.06}>
               <div className="flex gap-4 border-t border-white/[0.08] pt-5">
@@ -180,8 +197,8 @@ export function HomePage() {
                   <item.icon className="h-5 w-5" strokeWidth={1.5} />
                 </span>
                 <div>
-                  <h3 className="text-lg">{item.k}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">
+                  <h3 className="text-2xl">{item.k}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-[var(--color-ink-soft)]">
                     {item.v}
                   </p>
                 </div>
@@ -203,11 +220,11 @@ export function HomePage() {
               style={{ background: 'radial-gradient(460px 180px at 50% 0, rgba(255,255,255,0.1), transparent 70%)' }}
             />
             <div className="relative">
-              <h2 className="mx-auto max-w-xl text-[2.2rem] leading-tight sm:text-[3rem]">
+              <h2 className="mx-auto max-w-3xl text-balance text-[2.75rem] leading-tight sm:text-[4rem]">
                 Send something the <span className="serif-italic">quiet</span> way.
               </h2>
               <div className="mt-9 flex justify-center">
-                <Button asChild size="lg">
+                <Button asChild size="lg" className="h-14 px-8 text-lg [text-shadow:none]">
                   <Link to="/send">
                     Send a file
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
@@ -233,9 +250,9 @@ function Section({ id, children }: { id: string; children: ReactNode }) {
 
 function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <Reveal className="mx-auto max-w-2xl text-center">
+    <Reveal className="mx-auto max-w-4xl text-center">
       <p className="eyebrow text-[var(--color-ink-faint)]">{eyebrow}</p>
-      <h2 className="mt-4 text-[2.1rem] leading-tight sm:text-[2.9rem]">{title}</h2>
+      <h2 className="mt-4 text-balance text-[2.6rem] leading-tight sm:text-[3.75rem]">{title}</h2>
     </Reveal>
   );
 }

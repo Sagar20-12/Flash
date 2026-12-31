@@ -4,7 +4,7 @@
  * into `chunkSize` chunks, a chunk never spanning two files, and an empty file
  * still owning one (empty) chunk so it gets created on the receiver.
  */
-import { chunkCountFor, type FileEntry } from '@beam/shared';
+import { chunkCountFor, type FileEntry } from '@flash/shared';
 
 export interface ChunkTarget {
   fileIndex: number;

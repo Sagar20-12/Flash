@@ -1,7 +1,7 @@
 /**
  * Typed WebSocket signaling client.
  *
- * Wraps the browser WebSocket with: the @beam/shared message contracts,
+ * Wraps the browser WebSocket with: the @flash/shared message contracts,
  * promise-based room create/join, an event surface for presence + routed
  * signals, relay frames for the fallback transport, and automatic reconnect
  * with exponential backoff. After a reconnect it rejoins its room under the
@@ -20,7 +20,7 @@ import {
   type PeerRole,
   type ServerToClientMessage,
   type SignalPayload,
-} from '@beam/shared';
+} from '@flash/shared';
 import { Emitter } from '../events.js';
 
 type SignalingEvents = {
@@ -133,7 +133,7 @@ export class SignalingClient {
     };
 
     ws.onerror = () => {
-      onError?.(new Error('Could not reach the Beam server.'));
+      onError?.(new Error('Could not reach the Flash server.'));
     };
 
     ws.onclose = () => {

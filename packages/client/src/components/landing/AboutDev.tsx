@@ -5,7 +5,7 @@ import { Reveal } from '@/components/Reveal';
 import { DEV_INFO } from '@/config/dev';
 
 /**
- * About-the-dev — establishes that Beam is a real person's project and links
+ * About-the-dev — establishes that Flash is a real person's project and links
  * out to the portfolio (the primary conversion goal of this section).
  */
 export function AboutDev() {
@@ -28,20 +28,22 @@ export function AboutDev() {
 
             <div className="space-y-5">
               <div className="space-y-1">
-                <h2 className="font-display text-3xl">{DEV_INFO.name}</h2>
-                <p className="text-sm text-[var(--color-ink-soft)]">{DEV_INFO.tagline}</p>
+                <h2 className="font-display text-4xl">{DEV_INFO.name}</h2>
+                <p className="text-lg text-[var(--color-ink-soft)]">{DEV_INFO.tagline}</p>
               </div>
 
-              <p className="max-w-2xl text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">
+              <p className="max-w-3xl text-lg leading-relaxed text-[var(--color-ink-soft)]">
                 {DEV_INFO.blurb}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button asChild>
-                  <a href={DEV_INFO.portfolioUrl} target="_blank" rel="noopener noreferrer">
-                    Visit my portfolio <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </Button>
+                {DEV_INFO.portfolioUrl && (
+                  <Button asChild>
+                    <a href={DEV_INFO.portfolioUrl} target="_blank" rel="noopener noreferrer">
+                      Visit my portfolio <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </Button>
+                )}
                 {DEV_INFO.socials.map((s) => (
                   <Button asChild key={s.label} variant="secondary">
                     <a href={s.url} target="_blank" rel="noopener noreferrer">

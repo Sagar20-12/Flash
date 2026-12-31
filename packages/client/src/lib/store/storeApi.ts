@@ -1,8 +1,8 @@
 /**
- * HTTP client for store-and-forward copies (contract in @beam/shared store.ts).
+ * HTTP client for store-and-forward copies (contract in @flash/shared store.ts).
  * Every byte sent or received here is ciphertext.
  */
-import type { StoreCreateRequest, StoreCreateResponse, StoreInfo } from '@beam/shared';
+import type { StoreCreateRequest, StoreCreateResponse, StoreInfo } from '@flash/shared';
 
 export class StoreHttpError extends Error {
   constructor(

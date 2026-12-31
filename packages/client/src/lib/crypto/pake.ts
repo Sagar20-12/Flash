@@ -4,7 +4,7 @@
  * ── Links: `authProof` ────────────────────────────────────────
  * The link carries the full 256-bit key. Before the sender opens a connection
  * to a receiver, the receiver proves it holds that key with
- * HMAC(HKDF(key, "beam auth"), roomId | receiverPeerId). The server routes the
+ * HMAC(HKDF(key, "flash auth"), roomId | receiverPeerId). The server routes the
  * proof but can't forge one, so a room id alone (from logs, or by scanning
  * short-code nameplates) gets nobody a connection or any ciphertext.
  *
@@ -16,7 +16,7 @@
  *   G   = hash_to_curve(code ‖ sid)            sid = room | sender | receiver
  *   Ya  = ya·G (sender)   Yb = yb·G (receiver), exchanged via signaling
  *   K   = ya·Yb = yb·Ya
- *   ISK = SHA-512("beam-isk-v1" ‖ sid ‖ Ya ‖ Yb ‖ K)
+ *   ISK = SHA-512("flash-isk-v1" ‖ sid ‖ Ya ‖ Yb ‖ K)
  *
  * Someone who doesn't know the code (including the server, which relays the
  * shares) can't compute K, and can't test guesses offline from a transcript:
@@ -34,7 +34,7 @@ import { randomBytes } from '@noble/hashes/utils.js';
 import { bytesToBase64Url, base64UrlToBytes, asBufferSource } from './encoding.js';
 
 const Point = ristretto255.Point;
-const DST = 'beam-cpace-ristretto255-v1';
+const DST = 'flash-cpace-ristretto255-v1';
 const utf8 = (s: string) => new TextEncoder().encode(s);
 
 /** Length-prefixed concatenation, so field boundaries can't be shifted. */
@@ -94,10 +94,10 @@ export class Cpace {
     const k = peer.multiply(this.scalar);
     if (k.is0()) throw new PakeError('Invalid key-exchange message.');
     const [ya, yb] = this.role === 'sender' ? [this.share, peerShare] : [peerShare, this.share];
-    const isk = sha512(lv(utf8('beam-isk-v1'), utf8(this.sid), ya, yb, k.toBytes()));
+    const isk = sha512(lv(utf8('flash-isk-v1'), utf8(this.sid), ya, yb, k.toBytes()));
     return {
-      receiverConfirm: hmac(sha256, isk, utf8('beam receiver confirm')),
-      wrapKey: hkdf(sha256, isk, undefined, utf8('beam wrap key'), 32),
+      receiverConfirm: hmac(sha256, isk, utf8('flash receiver confirm')),
+      wrapKey: hkdf(sha256, isk, undefined, utf8('flash wrap key'), 32),
     };
   }
 }
@@ -144,11 +144,11 @@ export async function unwrapTransferKey(wrapKey: Uint8Array, wrapped: string): P
 
 /** Link receivers' proof that they hold the key (see header). */
 export function authProof(rawKey: Uint8Array, roomId: string, receiverId: string): string {
-  const authKey = hkdf(sha256, rawKey, undefined, utf8('beam auth'), 32);
+  const authKey = hkdf(sha256, rawKey, undefined, utf8('flash auth'), 32);
   return bytesToBase64Url(hmac(sha256, authKey, utf8(`${roomId}|${receiverId}`)));
 }
 
 export function checkAuthProof(rawKey: Uint8Array, roomId: string, receiverId: string, proof: string): boolean {
-  const authKey = hkdf(sha256, rawKey, undefined, utf8('beam auth'), 32);
+  const authKey = hkdf(sha256, rawKey, undefined, utf8('flash auth'), 32);
   return confirmMatches(hmac(sha256, authKey, utf8(`${roomId}|${receiverId}`)), proof);
 }

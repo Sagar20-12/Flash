@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
-import type { StoreInfo } from '@beam/shared';
+import type { StoreInfo } from '@flash/shared';
 import { buildApp, type BuiltApp } from '../app.js';
 import type { StoreOptions } from './encryptedStore.js';
 
@@ -24,7 +24,7 @@ afterEach(async () => {
 });
 
 function options(over: Partial<StoreOptions> = {}): StoreOptions {
-  const dir = mkdtempSync(join(tmpdir(), 'beam-store-'));
+  const dir = mkdtempSync(join(tmpdir(), 'flash-store-'));
   dirs.push(dir);
   return { dir, maxTransferBytes: 8 * 1024 * 1024, maxTotalBytes: 16 * 1024 * 1024, ttlSeconds: 3600, maxActivePerIp: 3, ...over };
 }

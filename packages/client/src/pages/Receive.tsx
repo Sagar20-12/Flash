@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Download, ShieldCheck, Loader2, AlertTriangle, FolderDown, File as FileIcon } from 'lucide-react';
-import type { Manifest } from '@beam/shared';
+import type { Manifest } from '@flash/shared';
 import { PageShell } from '@/components/PageShell';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';

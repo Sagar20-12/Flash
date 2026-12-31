@@ -7,7 +7,7 @@
 import type { ChannelData, Transport } from '../webrtc/transport.js';
 import type { FileSink, SinkChunk, SinkFile } from '../transfer/sinks/types.js';
 import { Emitter } from '../events.js';
-import type { SignalPayload } from '@beam/shared';
+import type { SignalPayload } from '@flash/shared';
 
 // ── Transport ─────────────────────────────────────────────────
 

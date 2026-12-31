@@ -5,7 +5,7 @@ export function PrivacyPage() {
   return (
     <LegalLayout title="Privacy Policy" updated="October 2026">
       <p className="text-[0.95rem] leading-relaxed text-[var(--color-ink-soft)]">
-        Beam is built to collect as little as technically possible. There are no accounts, no
+        Flash is built to collect as little as technically possible. There are no accounts, no
         tracking, and your files are never uploaded to us. This policy explains the few things the
         service does touch.
       </p>
@@ -62,7 +62,7 @@ export function PrivacyPage() {
           browser's local storage until you save them. Either way the data stays on your device.
         </p>
         <p>
-          If you install Beam and share files to it from another app, those files are parked in the
+          If you install Flash and share files to it from another app, those files are parked in the
           browser's local storage only until the send page picks them up, then deleted.
         </p>
       </LegalSection>
@@ -77,7 +77,7 @@ export function PrivacyPage() {
 
       <LegalSection title="No cookies, no analytics, no ads">
         <p>
-          Beam does not use advertising, third-party analytics, or tracking cookies. There is nothing
+          Flash does not use advertising, third-party analytics, or tracking cookies. There is nothing
           to profile and nothing to sell.
         </p>
       </LegalSection>

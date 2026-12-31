@@ -2,7 +2,7 @@
  * In-process room backend for single-instance deployments.
  *
  * Implements the same contract as the Redis backend — room records with a TTL,
- * plus a pub/sub bus for fan-out — entirely in memory, so a self-hosted Beam is
+ * plus a pub/sub bus for fan-out — entirely in memory, so a self-hosted Flash is
  * one process with no Redis to install. Use Redis when running several
  * instances behind a load balancer (peers of one room may land on different
  * instances, and only a shared bus can connect them).

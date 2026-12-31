@@ -1,8 +1,8 @@
 /**
- * HTTP routes for store-and-forward copies. See @beam/shared store.ts.
+ * HTTP routes for store-and-forward copies. See @flash/shared store.ts.
  */
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import type { StoreCreateRequest } from '@beam/shared';
+import type { StoreCreateRequest } from '@flash/shared';
 import { EncryptedStore, StoreError, MAX_CHUNK_BYTES, MAX_MANIFEST_BYTES } from './encryptedStore.js';
 
 /** How long a `?wait=1` chunk read may hold the request open. */

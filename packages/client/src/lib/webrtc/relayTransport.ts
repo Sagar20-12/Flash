@@ -7,7 +7,7 @@
  * ciphertext. Backpressure uses the WebSocket's bufferedAmount; it has no
  * low-water event, so `drained()` polls briefly.
  */
-import { SEND_BUFFER_LOW } from '@beam/shared';
+import { SEND_BUFFER_LOW } from '@flash/shared';
 import type { SignalingClient } from '../signaling/signalingClient.js';
 import type { ChannelData, Transport } from './transport.js';
 

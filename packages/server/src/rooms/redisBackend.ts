@@ -1,7 +1,7 @@
 /**
  * Redis room backend, for running several signaling instances.
  *
- * Room records live under `beam:room:{id}` with a TTL; the join path guards
+ * Room records live under `flash:room:{id}` with a TTL; the join path guards
  * the read-modify-write with WATCH/MULTI so concurrent joins can't overfill a
  * room. The bus is Redis pub/sub on a duplicated connection (a subscribed
  * connection can't issue normal commands).
@@ -9,8 +9,8 @@
 import type { Redis } from 'ioredis';
 import type { RoomBackend, RoomRecord, JoinResult } from './backend.js';
 
-const ROOM_PREFIX = 'beam:room:';
-const CODE_PREFIX = 'beam:code:';
+const ROOM_PREFIX = 'flash:room:';
+const CODE_PREFIX = 'flash:code:';
 
 export class RedisBackend implements RoomBackend {
   private readonly subscriber: Redis;

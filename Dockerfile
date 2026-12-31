@@ -1,9 +1,9 @@
-# Beam — one container: signaling server + the web app it serves.
+# Flash — one container: signaling server + the web app it serves.
 #
-#   docker build -t beam .
-#   docker run -p 8787:8787 beam            # http://localhost:8787
+#   docker build -t flash .
+#   docker run -p 8787:8787 flash            # http://localhost:8787
 #
-# Browsers only allow the crypto + service-worker features Beam needs on
+# Browsers only allow the crypto + service-worker features Flash needs on
 # https:// (or localhost), so put it behind TLS for real use — see
 # docker-compose.yml for a ready Caddy setup with automatic certificates.
 
@@ -18,7 +18,7 @@ RUN pnpm install --frozen-lockfile
 COPY packages packages
 # Empty signaling URL → the app talks to the origin it was served from.
 ENV VITE_SIGNALING_URL=""
-RUN pnpm --filter @beam/client build
+RUN pnpm --filter @flash/client build
 
 FROM node:22-alpine AS runtime
 WORKDIR /app
@@ -27,7 +27,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/server/package.json packages/server/
 COPY packages/client/package.json packages/client/
-RUN pnpm install --frozen-lockfile --prod --filter @beam/server... \
+RUN pnpm install --frozen-lockfile --prod --filter @flash/server... \
   && pnpm store prune
 COPY packages/shared packages/shared
 COPY packages/server packages/server

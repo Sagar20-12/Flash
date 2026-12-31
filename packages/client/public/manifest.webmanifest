@@ -1,6 +1,6 @@
 {
-  "name": "Beam — encrypted file transfer",
-  "short_name": "Beam",
+  "name": "Flash — encrypted file transfer",
+  "short_name": "Flash",
   "description": "Send files of any size directly between devices, end-to-end encrypted.",
   "start_url": "/send",
   "scope": "/",

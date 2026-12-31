@@ -1,12 +1,12 @@
 /**
- * Files handed to Beam through the OS share sheet (PWA share target).
+ * Files handed to Flash through the OS share sheet (PWA share target).
  * public/sw.js parks them in IndexedDB; the send page takes them once.
  */
 export async function takeSharedFiles(): Promise<File[]> {
   if (!('indexedDB' in window)) return [];
   try {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open('beam-share', 1);
+      const req = indexedDB.open('flash-share', 1);
       req.onupgradeneeded = () => req.result.createObjectStore('pending');
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);

@@ -13,7 +13,7 @@
  *
  * ── Horizontal scaling ────────────────────────────────────────
  * Peers of one room may be connected to different instances. Everything bound
- * for a room is published on the backend bus channel `beam:room:{roomId}`;
+ * for a room is published on the backend bus channel `flash:room:{roomId}`;
  * each instance subscribes to rooms it has local members in and delivers to
  * the addressed local socket(s). With the in-memory backend this is all one
  * process.
@@ -32,14 +32,14 @@ import {
   type ServerToClientMessage,
   type SignalingErrorCode,
   type SignalPayload,
-} from '@beam/shared';
+} from '@flash/shared';
 import type { RoomBackend } from '../rooms/backend.js';
 
 /** URL-friendly room codes without visually ambiguous characters. */
 const makeRoomId = customAlphabet('23456789abcdefghjkmnpqrstuvwxyz', 10);
 const makePeerId = customAlphabet('0123456789abcdefghijklmnopqrstuvwxyz', PEER_ID_LENGTH);
 
-const CHANNEL_PREFIX = 'beam:room:';
+const CHANNEL_PREFIX = 'flash:room:';
 const BUS_JSON = 0;
 const BUS_RELAY = 1;
 

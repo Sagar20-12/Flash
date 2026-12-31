@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CHUNK_SIZE, RECEIVE_WINDOW_CHUNKS, FRAME_KIND_CHUNK, type Manifest } from '@beam/shared';
+import { CHUNK_SIZE, RECEIVE_WINDOW_CHUNKS, FRAME_KIND_CHUNK, type Manifest } from '@flash/shared';
 import { generateSessionKey, generateBaseNonce } from '../crypto/index.js';
 import { FileSender } from './fileSender.js';
 import { FileReceiver, toRanges, type WatchdogTiming } from './fileReceiver.js';

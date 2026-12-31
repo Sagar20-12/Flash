@@ -1,16 +1,16 @@
-# Deploying Beam to a Google Cloud VM
+# Deploying Flash to a Google Cloud VM
 
-This walks through hosting Beam on a single Google Compute Engine VM, served at
-**https://beam.kroszborg.co** with HTTPS.
+This walks through hosting Flash on a single Google Compute Engine VM, served at
+**https://flash.example.com** with HTTPS.
 
-> **Shortcut:** on any Docker host, `BEAM_DOMAIN=beam.example.com docker compose up -d`
+> **Shortcut:** on any Docker host, `FLASH_DOMAIN=flash.example.com docker compose up -d`
 > runs the server, the app and automatic HTTPS (Caddy) in two containers — no
 > nginx, Redis or certbot steps. The rest of this guide is the manual setup.
 
 ## Architecture on the box
 
 ```
-                         beam.kroszborg.co (DNS A → VM external IP)
+                         flash.example.com (DNS A → VM external IP)
                                    │  :443 / :80
                               ┌────▼─────┐
    browser  ───────────────▶ │  nginx   │
@@ -18,7 +18,7 @@ This walks through hosting Beam on a single Google Compute Engine VM, served at
             static client (dist)  │   /ws /ice /health  (reverse proxy)
             served from disk      ▼
                           ┌───────────────┐     ┌─────────┐
-                          │ beam-server   │····▶│  redis  │
+                          │ flash-server  │····▶│  redis  │
                           │ (node, :8787) │     │(optional)│
                           └───────────────┘     └─────────┘
 ```
@@ -48,7 +48,7 @@ encrypted), so a small VM is plenty. Most cost comes from the VM being always-on
 ### Create it (gcloud)
 
 ```bash
-gcloud compute instances create beam \
+gcloud compute instances create flash \
   --machine-type=e2-small \
   --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud \
   --boot-disk-size=20GB \
@@ -66,20 +66,20 @@ Note the VM's **external IP** from `gcloud compute instances list`.
 
 ## 2. DNS
 
-At your domain registrar / DNS for `kroszborg.co`, add an **A record**:
+At your domain registrar / DNS for `example.com`, add an **A record**:
 
 ```
-Type: A    Name: beam    Value: <VM external IP>    TTL: 300
+Type: A    Name: flash    Value: <VM external IP>    TTL: 300
 ```
 
-Wait for it to resolve: `dig +short beam.kroszborg.co` should return the IP.
+Wait for it to resolve: `dig +short flash.example.com` should return the IP.
 
 ---
 
 ## 3. Server setup (SSH into the VM)
 
 ```bash
-gcloud compute ssh beam --zone=us-central1-a
+gcloud compute ssh flash --zone=us-central1-a
 ```
 
 Install Node 22+, pnpm, Redis, nginx, certbot:
@@ -112,9 +112,9 @@ node -v                                   # v22.x
 ## 4. Get the code & build
 
 ```bash
-sudo mkdir -p /opt/beam && sudo chown $USER /opt/beam
-git clone https://github.com/Kroszborg/beam /opt/beam
-cd /opt/beam
+sudo mkdir -p /opt/flash && sudo chown $USER /opt/flash
+git clone https://github.com/<your-github-username>/flash /opt/flash
+cd /opt/flash
 pnpm install --frozen-lockfile
 
 # pnpm 11 blocks unapproved build scripts (esbuild) and errors when running a
@@ -125,14 +125,14 @@ pnpm install --frozen-lockfile
 
 # Build the client pointing at the public origin (same host).
 # The client turns https:// into wss:// and calls /ws + /ice automatically.
-VITE_SIGNALING_URL=https://beam.kroszborg.co pnpm --filter @beam/client build
+VITE_SIGNALING_URL=https://flash.example.com pnpm --filter @flash/client build
 
 # Publish the static build
-sudo mkdir -p /var/www/beam
-sudo cp -r packages/client/dist/* /var/www/beam/
+sudo mkdir -p /var/www/flash
+sudo cp -r packages/client/dist/* /var/www/flash/
 ```
 
-Create the server env file `/opt/beam/.env`:
+Create the server env file `/opt/flash/.env`:
 
 ```ini
 PORT=8787
@@ -140,7 +140,7 @@ HOST=127.0.0.1
 # Only for multi-instance setups (then also set the same SESSION_SECRET on each):
 # REDIS_URL=redis://localhost:6379
 ROOM_TTL_SECONDS=3600
-CORS_ORIGINS=https://beam.kroszborg.co
+CORS_ORIGINS=https://flash.example.com
 STUN_URLS=stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302
 # Optional TURN (see §8) — leave blank for STUN-only:
 TURN_URL=
@@ -151,9 +151,9 @@ RELAY_ENABLED=true
 MAX_RECEIVERS=8
 # Optional encrypted copies (store-and-forward). Needs the /store nginx block
 # in §6 and a directory www-data can write:
-#   sudo mkdir -p /var/lib/beam/store && sudo chown www-data:www-data /var/lib/beam/store
+#   sudo mkdir -p /var/lib/flash/store && sudo chown www-data:www-data /var/lib/flash/store
 STORE_ENABLED=false
-STORE_DIR=/var/lib/beam/store
+STORE_DIR=/var/lib/flash/store
 STORE_MAX_TRANSFER_MB=2048
 STORE_MAX_TOTAL_MB=10240
 STORE_TTL_HOURS=24
@@ -164,18 +164,18 @@ NODE_ENV=production
 
 ## 5. Run the signaling server as a service
 
-Create `/etc/systemd/system/beam-server.service`:
+Create `/etc/systemd/system/flash-server.service`:
 
 ```ini
 [Unit]
-Description=Beam signaling server
+Description=Flash signaling server
 After=network.target redis-server.service
 
 [Service]
-WorkingDirectory=/opt/beam
-EnvironmentFile=/opt/beam/.env
+WorkingDirectory=/opt/flash
+EnvironmentFile=/opt/flash/.env
 # tsx is a server dependency, so this path is stable across installs.
-ExecStart=/opt/beam/packages/server/node_modules/.bin/tsx /opt/beam/packages/server/src/index.ts
+ExecStart=/opt/flash/packages/server/node_modules/.bin/tsx /opt/flash/packages/server/src/index.ts
 Restart=always
 RestartSec=3
 User=www-data
@@ -186,12 +186,12 @@ WantedBy=multi-user.target
 ```
 
 > No `chown` needed: pnpm installs world-readable files, so `www-data` can run
-> the server while you keep ownership of `/opt/beam` for `git pull`.
+> the server while you keep ownership of `/opt/flash` for `git pull`.
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now beam-server
-sudo systemctl status beam-server          # should be "active (running)"
+sudo systemctl enable --now flash-server
+sudo systemctl status flash-server          # should be "active (running)"
 curl -s localhost:8787/health              # {"status":"ok",...}
 ```
 
@@ -199,14 +199,14 @@ curl -s localhost:8787/health              # {"status":"ok",...}
 
 ## 6. nginx (static client + proxy + WebSocket upgrade)
 
-Create `/etc/nginx/sites-available/beam`:
+Create `/etc/nginx/sites-available/flash`:
 
 ```nginx
 server {
     listen 80;
-    server_name beam.kroszborg.co;
+    server_name flash.example.com;
 
-    root /var/www/beam;
+    root /var/www/flash;
     index index.html;
 
     # SPA: fall back to index.html for client-side routes (/send, /r/:id, ...)
@@ -258,23 +258,23 @@ server {
 ```
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/beam /etc/nginx/sites-enabled/beam
+sudo ln -s /etc/nginx/sites-available/flash /etc/nginx/sites-enabled/flash
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Beam should now load over **http://beam.kroszborg.co**.
+Flash should now load over **http://flash.example.com**.
 
 ---
 
 ## 7. HTTPS (Let's Encrypt)
 
 ```bash
-sudo certbot --nginx -d beam.kroszborg.co --redirect -m you@example.com --agree-tos -n
+sudo certbot --nginx -d flash.example.com --redirect -m you@example.com --agree-tos -n
 ```
 
 certbot edits the nginx config to add `:443` + auto-redirect and sets up renewal.
-Visit **https://beam.kroszborg.co** — done. WebRTC + clipboard require HTTPS, so
+Visit **https://flash.example.com** — done. WebRTC + clipboard require HTTPS, so
 this step is mandatory for production.
 
 ### Security headers (recommended)
@@ -282,7 +282,7 @@ this step is mandatory for production.
 nginx drops server-level `add_header`s in any `location` that sets its own (the
 cache headers above do), so put the security headers in a snippet and include
 it at server level *and* in each of those locations. Create
-`/etc/nginx/snippets/beam-security-headers.conf`:
+`/etc/nginx/snippets/flash-security-headers.conf`:
 
 ```nginx
 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
@@ -294,7 +294,7 @@ add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
 ```
 
-Then add `include snippets/beam-security-headers.conf;` inside the `:443`
+Then add `include snippets/flash-security-headers.conf;` inside the `:443`
 `server { ... }` block and inside the `location /`, `location = /sw.js` and
 `location /assets/` blocks (add `add_header Cache-Control "no-cache";` to
 `location /` too, so a deploy is picked up immediately), and
@@ -304,28 +304,28 @@ Then add `include snippets/beam-security-headers.conf;` inside the `:443`
 
 ## 8. Optional: TURN for strict networks
 
-STUN-only fails for some symmetric-NAT / CGNAT pairs. Beam's built-in relay
+STUN-only fails for some symmetric-NAT / CGNAT pairs. Flash's built-in relay
 covers them out of the box (through this server's bandwidth). To keep that
 traffic off your server, run a TURN server (e.g. `coturn`) or use a hosted one (Metered, Twilio), then fill
-`TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL` in `/opt/beam/.env` and
-`sudo systemctl restart beam-server`. No client change needed — it reads `/ice`.
+`TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL` in `/opt/flash/.env` and
+`sudo systemctl restart flash-server`. No client change needed — it reads `/ice`.
 
 ---
 
 ## 9. Redeploying after changes
 
 ```bash
-cd /opt/beam && git pull
+cd /opt/flash && git pull
 pnpm install --frozen-lockfile
-VITE_SIGNALING_URL=https://beam.kroszborg.co pnpm --filter @beam/client build
-sudo cp -r packages/client/dist/* /var/www/beam/
-sudo systemctl restart beam-server
+VITE_SIGNALING_URL=https://flash.example.com pnpm --filter @flash/client build
+sudo cp -r packages/client/dist/* /var/www/flash/
+sudo systemctl restart flash-server
 ```
 
 > **Small boxes (≤1 GB RAM, no swap):** build the client on your own machine
-> instead — `VITE_SIGNALING_URL=https://beam.kroszborg.co pnpm --filter
-> @beam/client build`, then `scp` the contents of `packages/client/dist` to
-> `/var/www/beam/` — and only run `pnpm install` + the restart on the box.
+> instead — `VITE_SIGNALING_URL=https://flash.example.com pnpm --filter
+> @flash/client build`, then `scp` the contents of `packages/client/dist` to
+> `/var/www/flash/` — and only run `pnpm install` + the restart on the box.
 >
 > If `pnpm install` stops with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`
 > (node_modules came from a different pnpm version), rerun it with `CI=true`.
@@ -334,15 +334,15 @@ sudo systemctl restart beam-server
 > `/assets/` blocks and the `/ws` timeouts from §6 to the nginx config, then
 > `sudo nginx -t && sudo systemctl reload nginx`. Redis is now optional — an
 > existing `REDIS_URL` keeps working. v1 and v2 clients can't talk to each
-> other; a stale tab shows a "different version of Beam" message until it's
+> other; a stale tab shows a "different version of Flash" message until it's
 > reloaded.
 
 ## 10. Quick checks
 
 ```bash
-curl -s https://beam.kroszborg.co/health      # {"status":"ok"}
-curl -s https://beam.kroszborg.co/ice          # STUN/TURN JSON
-sudo journalctl -u beam-server -f              # live server logs
+curl -s https://flash.example.com/health      # {"status":"ok"}
+curl -s https://flash.example.com/ice          # STUN/TURN JSON
+sudo journalctl -u flash-server -f              # live server logs
 ```
 
 Open `/send` in one browser and the generated link in another to confirm a real
@@ -352,7 +352,7 @@ end-to-end transfer over the deployed stack.
 
 # Alternative: AWS Lightsail
 
-Lightsail is a good low-cost home for Beam. The **$5/mo plan (512 MB RAM,
+Lightsail is a good low-cost home for Flash. The **$5/mo plan (512 MB RAM,
 2 vCPU)** is enough to *run* it — the server is featherweight because file
 bytes normally go peer-to-peer. Only the encrypted relay fallback sends them
 through the VM (counted against the included transfer; set
@@ -398,26 +398,26 @@ sudo apt install -y nodejs redis-server nginx git certbot python3-certbot-nginx
 sudo corepack enable
 sudo systemctl enable --now redis-server
 
-sudo mkdir -p /opt/beam && sudo chown $USER /opt/beam
-git clone https://github.com/Kroszborg/beam /opt/beam
-cd /opt/beam && pnpm install --frozen-lockfile
+sudo mkdir -p /opt/flash && sudo chown $USER /opt/flash
+git clone https://github.com/<your-github-username>/flash /opt/flash
+cd /opt/flash && pnpm install --frozen-lockfile
 cd packages/client
-VITE_SIGNALING_URL=https://beam.kroszborg.co ./node_modules/.bin/vite build
-cd /opt/beam && sudo mkdir -p /var/www/beam && sudo cp -r packages/client/dist/* /var/www/beam/
+VITE_SIGNALING_URL=https://flash.example.com ./node_modules/.bin/vite build
+cd /opt/flash && sudo mkdir -p /var/www/flash && sudo cp -r packages/client/dist/* /var/www/flash/
 ```
 
-Then create `/opt/beam/.env` (§4 — use `TURN_API_URL` for Metered), the systemd
+Then create `/opt/flash/.env` (§4 — use `TURN_API_URL` for Metered), the systemd
 service (§5), and the nginx config (§6) exactly as in the GCP guide.
 
 ## L5. DNS + HTTPS
 
-Point the `beam` A record at the **Lightsail static IP**, confirm with
-`getent hosts beam.kroszborg.co`, then:
+Point the `flash` A record at the **Lightsail static IP**, confirm with
+`getent hosts flash.example.com`, then:
 
 ```bash
-sudo certbot --nginx -d beam.kroszborg.co --redirect --agree-tos -m you@example.com -n
-curl -s https://beam.kroszborg.co/health && echo
-curl -s https://beam.kroszborg.co/ice && echo
+sudo certbot --nginx -d flash.example.com --redirect --agree-tos -m you@example.com -n
+curl -s https://flash.example.com/health && echo
+curl -s https://flash.example.com/ice && echo
 ```
 
 Redeploys and quick checks are identical to §9 / §10 above.

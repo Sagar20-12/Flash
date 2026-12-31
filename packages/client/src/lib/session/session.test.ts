@@ -56,7 +56,7 @@ async function until(cond: () => boolean, ms = 8000): Promise<void> {
 }
 
 async function startSender(deps: SessionDeps, files: File[]) {
-  const sender = new SenderSession('http://x', 'https://beam.test', deps);
+  const sender = new SenderSession('http://x', 'https://flash.test', deps);
   let room: SenderRoomInfo | null = null;
   let receivers: ReceiverStatus[] = [];
   sender.on('room', (r) => (room = r));

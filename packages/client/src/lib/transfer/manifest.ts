@@ -18,7 +18,7 @@ import {
   chunkCountFor,
   type FileEntry,
   type Manifest,
-} from '@beam/shared';
+} from '@flash/shared';
 import { encryptChunk, decryptChunk } from '../crypto/index.js';
 import { relativePath } from '../files.js';
 
@@ -86,7 +86,7 @@ export function validateManifest(m: unknown): Manifest {
   const o = m as Record<string, unknown>;
   if (o.v !== PROTOCOL_VERSION) {
     throw new ManifestError(
-      'The sender is using a different version of Beam. Ask them to reload the page and share a new link.',
+      'The sender is using a different version of Flash. Ask them to reload the page and share a new link.',
     );
   }
   if (typeof o.transferId !== 'string' || o.transferId.length > 64) bad('transfer id');

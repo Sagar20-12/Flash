@@ -5,7 +5,7 @@
  * fetchIceConfig. Tests pass in-memory fakes so the reconnect, relay and
  * multi-receiver orchestration can be exercised without a browser or WebRTC.
  */
-import type { PeerRole } from '@beam/shared';
+import type { PeerRole } from '@flash/shared';
 import type { SignalingClient } from '../signaling/signalingClient.js';
 import type { IceConfig, PeerConnection } from '../webrtc/index.js';
 import type { chooseSink } from '../transfer/index.js';

@@ -11,7 +11,7 @@
  * Once `channel-open` fires, the bulk transfer runs peer-to-peer with no
  * further server involvement.
  */
-import type { PeerRole, SignalPayload } from '@beam/shared';
+import type { PeerRole, SignalPayload } from '@flash/shared';
 import { Emitter } from '../events.js';
 import { DataChannelTransport } from './dataChannel.js';
 import type { SignalingClient } from '../signaling/signalingClient.js';
@@ -34,7 +34,7 @@ type ConnectionEvents = {
   failed: void;
 };
 
-const DATA_CHANNEL_LABEL = 'beam';
+const DATA_CHANNEL_LABEL = 'flash';
 
 export class PeerConnection {
   private readonly pc: RTCPeerConnection;

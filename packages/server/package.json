@@ -1,9 +1,9 @@
 {
-  "name": "@beam/server",
+  "name": "@flash/server",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Beam signaling server — Fastify + WebSocket, Redis-backed ephemeral rooms. Never stores files or keys.",
+  "description": "Flash signaling server — Fastify + WebSocket, Redis-backed ephemeral rooms. Never stores files or keys.",
   "main": "./src/index.ts",
   "scripts": {
     "dev": "tsx watch src/index.ts",
@@ -13,7 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@beam/shared": "workspace:*",
+    "@flash/shared": "workspace:*",
     "@fastify/cors": "^10.0.1",
     "@fastify/static": "^10.1.1",
     "@fastify/websocket": "^11.3.8",

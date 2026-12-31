@@ -15,7 +15,7 @@ import {
   RECEIVE_WINDOW_CHUNKS,
   type ChunkRange,
   type ControlMessage,
-} from '@beam/shared';
+} from '@flash/shared';
 import type { ChannelData, Transport } from '../webrtc/transport.js';
 import { frames } from '../transfer/wire.js';
 import { StoreApi, StoreHttpError } from './storeApi.js';

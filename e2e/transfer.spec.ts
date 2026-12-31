@@ -8,7 +8,7 @@
  *
  *   pnpm dev            (in another terminal)
  *   pnpm e2e
- *   BEAM_E2E_BIG_MB=4096 pnpm e2e -g large    # opt-in large-file run
+ *   FLASH_E2E_BIG_MB=4096 pnpm e2e -g large    # opt-in large-file run
  */
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import yauzl from 'yauzl';
 
-const dir = mkdtempSync(join(tmpdir(), 'beam-e2e-'));
+const dir = mkdtempSync(join(tmpdir(), 'flash-e2e-'));
 test.afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 interface Spec {
@@ -152,7 +152,7 @@ async function transfer(browser: Browser, files: Spec[], opts: RunOptions): Prom
   const ctx = async () => {
     const c = await browser.newContext({ acceptDownloads: true });
     contexts.push(c);
-    if (process.env.BEAM_E2E_DEBUG) {
+    if (process.env.FLASH_E2E_DEBUG) {
       // Timestamped page console + signaling frames, for diagnosing stalls.
       const who = `ctx${contexts.length}`;
       const t0 = Date.now();
@@ -312,7 +312,7 @@ test('a wrong short code is refused', async ({ browser }) => {
 
 test('stored copy after the sender closed the tab (store-and-forward)', async ({ browser, baseURL }) => {
   // Dev runs the API on :8787; a deployed site serves it from the same origin.
-  const api = process.env.BEAM_SIGNALING_URL ?? baseURL!.replace(':5173', ':8787');
+  const api = process.env.FLASH_SIGNALING_URL ?? baseURL!.replace(':5173', ':8787');
   const res = await fetch(new URL('/ice', api));
   const ice = (await res.json()) as { store?: unknown };
   test.skip(!ice.store, 'server has STORE_ENABLED=false');
@@ -385,7 +385,7 @@ async function makeMedia(browser: Browser): Promise<{ video: string; image: stri
   const text = join(dir, 'notes.txt');
   writeFileSync(video, Buffer.from(webm, 'base64'));
   writeFileSync(image, Buffer.from(png, 'base64'));
-  writeFileSync(text, 'Hello from Beam previews.\nLine two.\n');
+  writeFileSync(text, 'Hello from Flash previews.\nLine two.\n');
   return { video, image, text };
 }
 
@@ -398,7 +398,7 @@ test('preview video, image and text while receiving', async ({ browser }) => {
     const { url } = await openSender(sctx, [media.video, media.image, media.text, big]);
     const rx = await openReceiver(rctx, url, 'stream');
     const ranged: number[] = [];
-    rx.on('response', (r) => r.url().includes('/__beam_preview/') && ranged.push(r.status()));
+    rx.on('response', (r) => r.url().includes('/__flash_preview/') && ranged.push(r.status()));
     const downloading = rx.waitForEvent('download', { timeout: 60_000 });
     await rx.getByRole('button', { name: /^(download|save)/i }).click();
     await expect(rx.getByTestId('previews')).toBeVisible({ timeout: 30_000 });
@@ -423,7 +423,7 @@ test('preview video, image and text while receiving', async ({ browser }) => {
 
     await expect(row('notes.txt')).toBeEnabled({ timeout: 30_000 });
     await row('notes.txt').click();
-    await expect(rx.getByTestId('preview-text')).toContainText('Hello from Beam previews.');
+    await expect(rx.getByTestId('preview-text')).toContainText('Hello from Flash previews.');
     await downloading;
   } finally {
     await sctx.close();
@@ -444,9 +444,9 @@ test('throughput (200 MB)', async ({ browser }) => {
 });
 
 test('bench: 200 MB per sink', async ({ browser, browserName }) => {
-  test.skip(!process.env.BEAM_BENCH, 'set BEAM_BENCH=1');
-  const sinks = (process.env.BEAM_BENCH_SINKS ?? 'fs,idb,stream,relay').split(',');
-  const mb = Number(process.env.BEAM_BENCH_MB ?? 200);
+  test.skip(!process.env.FLASH_BENCH, 'set FLASH_BENCH=1');
+  const sinks = (process.env.FLASH_BENCH_SINKS ?? 'fs,idb,stream,relay').split(',');
+  const mb = Number(process.env.FLASH_BENCH_MB ?? 200);
   for (const sink of sinks) {
     if (sink === 'relay') {
       await transfer(browser, [{ name: 'bench-relay.bin', mb }], { sink: 'stream', senderQuery: '?relay=1' });
@@ -457,9 +457,9 @@ test('bench: 200 MB per sink', async ({ browser, browserName }) => {
   }
 });
 
-const bigMb = Number(process.env.BEAM_E2E_BIG_MB ?? 0);
+const bigMb = Number(process.env.FLASH_E2E_BIG_MB ?? 0);
 test('large file', async ({ browser }) => {
-  test.skip(!bigMb, 'set BEAM_E2E_BIG_MB to run');
+  test.skip(!bigMb, 'set FLASH_E2E_BIG_MB to run');
   test.setTimeout(60 * 60_000);
   await transfer(browser, [{ name: 'large.bin', mb: bigMb }], { sink: 'stream' });
 });

@@ -1,6 +1,6 @@
 /**
  * Signaling protocol — messages exchanged over the WebSocket between a
- * browser and the Beam signaling server.
+ * browser and the Flash signaling server.
  *
  * The server is a *blind relay*: it creates/joins rooms, tracks presence,
  * and forwards opaque `signal` payloads (SDP + ICE) between members of a
@@ -204,7 +204,7 @@ export type SignalPayload =
 export type DeniedReason = 'unauthorized' | 'wrong-code' | 'code-disabled';
 
 /**
- * Minimal structural mirror of the browser DTOs so @beam/shared stays free
+ * Minimal structural mirror of the browser DTOs so @flash/shared stays free
  * of DOM lib types (it is consumed by the Node server too).
  */
 export interface RTCSessionDescriptionInitLike {

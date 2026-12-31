@@ -1,4 +1,4 @@
-# Beam
+# Flash
 
 **Send files of any size directly between devices — encrypted, no uploads, no accounts.**
 
@@ -13,7 +13,7 @@ Sender browser ──encrypt──▶ ░░ WebRTC DataChannel (P2P) ░░ ─
                                        ▲
                        signaling: SDP / ICE (+ encrypted relay if P2P is impossible)
                                        │
-                               Beam server (no files stored, never has the key)
+                               Flash server (no files stored, never has the key)
 ```
 
 ## What it does
@@ -33,7 +33,7 @@ Sender browser ──encrypt──▶ ░░ WebRTC DataChannel (P2P) ░░ ─
 - **Survives drops.** A dropped connection resumes from the last chunk written
   to disk; a signaling blip doesn't interrupt a running transfer at all.
 - **Works behind hostile NATs.** If no direct path exists (and no TURN server
-  helps), the transfer is tunnelled through the Beam server — still end-to-end
+  helps), the transfer is tunnelled through the Flash server — still end-to-end
   encrypted. The UI shows which path is in use (same network / direct / TURN /
   relay) so a slow transfer explains itself.
 - **Short codes.** Besides the link, the sender can show a code like
@@ -128,10 +128,10 @@ pnpm dev                  # client http://localhost:5173, server :8787
 ## Self-hosting
 
 ```bash
-docker build -t beam .
-docker run -p 8787:8787 beam                      # try it on http://localhost:8787
+docker build -t flash .
+docker run -p 8787:8787 flash                      # try it on http://localhost:8787
 
-BEAM_DOMAIN=beam.example.com docker compose up -d # with automatic HTTPS (Caddy)
+FLASH_DOMAIN=flash.example.com docker compose up -d # with automatic HTTPS (Caddy)
 ```
 
 Browsers only enable the needed crypto and service-worker APIs on HTTPS (or
@@ -156,8 +156,8 @@ IndexedDB fallback, two receivers on one link, the relay, short codes (and a
 wrong one being refused), downloading a copy after the sender closed the
 browser (run the server with `STORE_ENABLED=true`), and previews of a real
 video, image and text file — verifying every byte by SHA-256.
-`BEAM_URL=https://your.site pnpm e2e` runs it against a deployment, and
-`BEAM_E2E_DEBUG=1` logs each page's console and signaling messages. `BEAM_E2E_BIG_MB=4096 pnpm e2e -g large` runs a large-file
+`FLASH_URL=https://your.site pnpm e2e` runs it against a deployment, and
+`FLASH_E2E_DEBUG=1` logs each page's console and signaling messages. `FLASH_E2E_BIG_MB=4096 pnpm e2e -g large` runs a large-file
 transfer and reports throughput and peak JS heap.
 
 ## Browser support
@@ -169,7 +169,7 @@ transfer and reports throughput and peak JS heap.
 | Private windows without service workers | Browser storage, saved at the end  | Storage quota (warned up front) |
 
 Senders work in any modern browser. Keep the sender tab open until receivers
-finish; Beam holds a screen wake lock and asks before closing mid-transfer.
+finish; Flash holds a screen wake lock and asks before closing mid-transfer.
 
 ## Known limits
 

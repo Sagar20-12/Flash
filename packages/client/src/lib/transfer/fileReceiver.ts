@@ -22,7 +22,7 @@ import {
   type ChunkRange,
   type ControlMessage,
   type Manifest,
-} from '@beam/shared';
+} from '@flash/shared';
 import { decryptChunk } from '../crypto/index.js';
 import type { Transport } from '../webrtc/transport.js';
 import { TransferLayout } from './layout.js';

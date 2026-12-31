@@ -3,7 +3,7 @@
  *
  * An encrypted chunk (≈1 MiB) is larger than one SCTP message may be, so it
  * is cut into frames of at most `frameSize` bytes, each with a 12-byte header
- * (see FRAME_HEADER_BYTES in @beam/shared). The channel is ordered, so frames
+ * (see FRAME_HEADER_BYTES in @flash/shared). The channel is ordered, so frames
  * of one message arrive contiguously; the reassembler copies each payload
  * straight into a buffer preallocated from the header's `total`, which keeps
  * the receive path to a single copy.
@@ -11,7 +11,7 @@
 import {
   FRAME_HEADER_BYTES,
   PROTOCOL_VERSION,
-} from '@beam/shared';
+} from '@flash/shared';
 
 export interface WireMessage {
   kind: number;

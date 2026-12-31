@@ -3,7 +3,7 @@ import RedisMock from 'ioredis-mock';
 import type { Redis } from 'ioredis';
 import type { AddressInfo } from 'node:net';
 import { buildApp, type BuiltApp } from '../app.js';
-import { PEER_ID_LENGTH, type ServerToClientMessage } from '@beam/shared';
+import { PEER_ID_LENGTH, type ServerToClientMessage } from '@flash/shared';
 
 /**
  * Full signaling over real WebSockets against the Fastify app, for both room

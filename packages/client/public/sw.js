@@ -1,12 +1,12 @@
 /**
- * Beam service worker. Two jobs:
+ * Flash service worker. Two jobs:
  *
- *   1. Share target — when Beam is installed (PWA), "Share → Beam" from any app
+ *   1. Share target — when Flash is installed (PWA), "Share → Flash" from any app
  *      POSTs the files to /share-target. They're parked in IndexedDB and the
  *      send page picks them up.
  *
  *   2. Streaming downloads — the page decrypts chunks and posts them here over
- *      a MessagePort; a hidden iframe navigates to /__beam_dl/<id>/<name>, and
+ *      a MessagePort; a hidden iframe navigates to /__flash_dl/<id>/<name>, and
  *      this worker answers with a ReadableStream fed from the port. The
  *      browser's download manager writes it to disk, so a file of any size is
  *      saved without being held in memory or browser storage. Backpressure:
@@ -16,7 +16,7 @@
  * Nothing is cached. Shared files are held only until the send page takes them.
  */
 
-const PREFIX = '/__beam_dl/';
+const PREFIX = '/__flash_dl/';
 /** id -> { port, name, size, mime } awaiting their fetch. */
 const pending = new Map();
 
@@ -25,7 +25,7 @@ self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim(
 
 self.addEventListener('message', (event) => {
   const msg = event.data;
-  if (!msg || msg.type !== 'beam-download' || !event.ports[0]) return;
+  if (!msg || msg.type !== 'flash-download' || !event.ports[0]) return;
   pending.set(msg.id, { port: event.ports[0], name: msg.name, size: msg.size, mime: msg.mime });
   event.ports[0].postMessage({ type: 'registered' });
 });
@@ -107,12 +107,12 @@ function streamResponse({ port, name, size, mime }) {
 
 // ── Previews while receiving ──────────────────────────────────
 //
-// /__beam_preview/<store>/<file> is answered from the bytes the receiving page
+// /__flash_preview/<store>/<file> is answered from the bytes the receiving page
 // has decrypted so far (see lib/preview/previewStore.ts). The page picks the
 // Content-Type from an allow-list of media types; nosniff stops the browser
 // from second-guessing it, so received files are never rendered as HTML here.
 
-const PREVIEW_PREFIX = '/__beam_preview/';
+const PREVIEW_PREFIX = '/__flash_preview/';
 
 function askClient(client, message) {
   return new Promise((resolve) => {
@@ -130,10 +130,10 @@ async function previewResponse(event, url) {
   const m = /^bytes=(\d+)-(\d*)$/.exec(event.request.headers.get('range') || '');
   const start = m ? Number(m[1]) : 0;
   const end = m && m[2] ? Number(m[2]) : null;
-  const message = { type: 'beam-preview', path: url.pathname, start, end, whole: !m };
+  const message = { type: 'flash-preview', path: url.pathname, start, end, whole: !m };
 
   // The page that requested it (a <video>), or — for a preview opened in its
-  // own tab — whichever Beam page holds that transfer.
+  // own tab — whichever Flash page holds that transfer.
   let reply = null;
   const own = event.clientId && (await self.clients.get(event.clientId));
   if (own) reply = await askClient(own, message);
@@ -167,7 +167,7 @@ async function previewResponse(event, url) {
 
 // ── Share target ──────────────────────────────────────────────
 
-const SHARE_DB = 'beam-share';
+const SHARE_DB = 'flash-share';
 
 function shareDb() {
   return new Promise((resolve, reject) => {

@@ -80,9 +80,9 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<BuiltApp>
   // avoids confusion when someone opens http://localhost:8787 in a browser.
   if (config.staticDir) await serveApp(app, config.staticDir);
   else app.get('/', async () => ({
-    service: 'beam-signaling',
+    service: 'flash-signaling',
     status: 'ok',
-    note: 'This is the Beam signaling API. The app runs on the client (default http://localhost:5173).',
+    note: 'This is the Flash signaling API. The app runs on the client (default http://localhost:5173).',
     endpoints: ['/health', '/ice', '/ws'],
   }));
 

@@ -6,13 +6,13 @@ const ROUTES: Record<Route, { label: string; hint: string; Icon: typeof Wifi }> 
   direct: { label: 'Direct · peer-to-peer', hint: 'Peer-to-peer over the internet.', Icon: Globe },
   turn: { label: 'Via TURN relay', hint: 'A TURN server forwards the encrypted stream; speed depends on it.', Icon: Radio },
   relay: {
-    label: 'Via Beam relay',
-    hint: "A direct connection wasn't possible, so the encrypted stream goes through the Beam server. It can't read it.",
+    label: 'Via Flash relay',
+    hint: "A direct connection wasn't possible, so the encrypted stream goes through the Flash server. It can't read it.",
     Icon: Server,
   },
   stored: {
     label: 'From the server copy',
-    hint: 'The sender left an encrypted copy on the Beam server; you are downloading that. The server cannot read it.',
+    hint: 'The sender left an encrypted copy on the Flash server; you are downloading that. The server cannot read it.',
     Icon: HardDrive,
   },
 };
